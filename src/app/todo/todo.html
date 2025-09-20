@@ -1,0 +1,22 @@
+<h1>Add task</h1>
+<input [(ngModel)]="tasks" />
+<br>
+<button (click)="addTask()">Add Task</button>
+
+<h1>Liste des tâches à faire :</h1>
+<ul>
+  @for (todo of todos; track todo.id) {
+    @if (todo.state != "complete") {
+      <li>
+        @if (editing === todo.id) {
+          <input [(ngModel)]="todo.task" />
+          <button (click)="saveEdit()">Save</button>
+        } @else {
+          {{ todo.task }}
+          <button (click)="startEdit(todo.id)">Edit</button>
+          <button (click)="removeTask(todo.id)">Remove</button>
+        }
+      </li>
+    }
+  }
+</ul>
